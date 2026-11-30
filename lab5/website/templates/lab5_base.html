@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card lab5-card">
+  <p class="eyebrow">LAB 5 · PART II</p>
+  <h1>{{ title }}</h1>
+  <nav class="lab5-menu" aria-label="Lab 5 pages">
+    <a href="{{ url_for('lab5_f2_1') }}" {% if request.endpoint == 'lab5_f2_1' %}aria-current="page"{% endif %}>F2.1 Above the average</a>
+    <a href="{{ url_for('lab5_f2_2') }}" {% if request.endpoint == 'lab5_f2_2' %}aria-current="page"{% endif %}>F2.2 Never borrowed</a>
+    <a href="{{ url_for('lab5_f2_3') }}" {% if request.endpoint == 'lab5_f2_3' %}aria-current="page"{% endif %}>F2.3 Best of the category</a>
+    <a href="{{ url_for('lab5_f2_4') }}" {% if request.endpoint == 'lab5_f2_4' %}aria-current="page"{% endif %}>F2.4 Active members</a>
+    <a href="{{ url_for('lab5_f2_5') }}" {% if request.endpoint == 'lab5_f2_5' %}aria-current="page"{% endif %}>F2.5 Reviews</a>
+    <a href="{{ url_for('lab5_f2_6') }}" {% if request.endpoint == 'lab5_f2_6' %}aria-current="page"{% endif %}>F2.6 Countries and people</a>
+  </nav>
+  {% block lab5_body %}<p>Choose a query from the menu above.</p>{% endblock %}
+</div>
+{% endblock %}

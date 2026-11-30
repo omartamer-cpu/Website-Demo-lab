@@ -1,0 +1,18 @@
+{% extends 'lab5_base.html' %}
+{% block lab5_body %}
+  {% for heading, rows in sections %}
+    <h2>{{ heading }}</h2>
+    {% if rows %}
+    <div class="library-table-wrap">
+      <table>
+        <thead><tr>{% for col in rows[0].keys() %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for row in rows %}
+          <tr>{% for value in row.values() %}<td>{{ value if value is not none else '' }}</td>{% endfor %}</tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}<p>No rows.</p>{% endif %}
+  {% endfor %}
+{% endblock %}
